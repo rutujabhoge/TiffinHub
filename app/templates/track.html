@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Live Order Tracking | TiffinHub{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-white border-b border-orange-100">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+    <span class="text-xs font-bold text-orange-600 uppercase tracking-widest">Live Delivery Updates</span>
+    <h1 class="text-3xl sm:text-4xl font-black text-gray-900">Track Your Dabba</h1>
+    <p class="text-xs text-gray-500">Enter your Order Number or registered phone number below.</p>
+
+    <!-- Search Bar -->
+    <form action="{{ url_for('order.track_order') }}" method="GET" class="max-w-md mx-auto flex items-center gap-2 pt-2">
+      <input 
+        type="text" 
+        name="order_number" 
+        value="{{ searched_number }}" 
+        placeholder="e.g. TF-1001 or 9876543210" 
+        class="flex-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl text-sm focus:border-orange-500 focus:bg-white focus:outline-none shadow-xs font-medium"
+      />
+      <button type="submit" class="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-2xl font-bold text-sm shadow-md shadow-orange-500/20 transition">
+        Track 🔍
+      </button>
+    </form>
+
+    <div class="flex items-center justify-center gap-2 text-xs text-gray-400">
+      <span>Demo Orders to test:</span>
+      <a href="{{ url_for('order.track_order', order_number='TF-1001') }}" class="text-orange-600 font-bold hover:underline">TF-1001</a> •
+      <a href="{{ url_for('order.track_order', order_number='TF-1002') }}" class="text-orange-600 font-bold hover:underline">TF-1002</a> •
+      <a href="{{ url_for('order.track_order', order_number='TF-1003') }}" class="text-orange-600 font-bold hover:underline">TF-1003</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    {% if order %}
+      <div class="bg-white rounded-3xl border border-orange-100 shadow-xl overflow-hidden">
+        <!-- Order Header -->
+        <div class="p-6 bg-orange-50/50 border-b border-orange-100 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl font-black text-gray-900">Order #{{ order.order_number }}</h2>
+              <span class="text-xs px-2.5 py-0.5 rounded-full font-bold {{ 'bg-green-100 text-green-700' if order.payment_status == 'paid' else 'bg-amber-100 text-amber-700' }}">
+                {{ order.payment_status.upper() }} ({{ order.payment_method.upper() }})
+              </span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">Placed for: <strong>{{ order.customer_name }}</strong> • {{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-gray-400 block">Total Amount</span>
+            <span class="text-2xl font-black text-orange-600">₹{{ "%.0f"|format(order.total_amount) }}</span>
+          </div>
+        </div>
+
+        <!-- Live Status Stepper -->
+        <div class="p-8 border-b border-gray-100">
+          <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-6">Delivery Progress</h3>
+
+          {% set status_step = 1 %}
+          {% if order.status == 'cooking' %}{% set status_step = 2 %}
+          {% elif order.status == 'out_for_delivery' %}{% set status_step = 3 %}
+          {% elif order.status == 'delivered' %}{% set status_step = 4 %}
+          {% endif %}
+
+          <div class="grid grid-cols-4 gap-2 text-center relative">
+            <!-- Step 1: Placed -->
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ 'bg-orange-600 text-white shadow-md' if status_step >= 1 else 'bg-gray-100 text-gray-400' }}">
+                ✓
+              </div>
+              <span class="text-xs font-bold mt-2 text-gray-800">Order Placed</span>
+              <span class="text-[10px] text-gray-400">Kitchen notified</span>
+            </div>
+
+            <!-- Step 2: Cooking -->
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ 'bg-orange-600 text-white shadow-md pulse-live' if status_step == 2 else ('bg-orange-600 text-white' if status_step > 2 else 'bg-gray-100 text-gray-400') }}">
+                👨‍🍳
+              </div>
+              <span class="text-xs font-bold mt-2 {{ 'text-orange-600' if status_step == 2 else 'text-gray-800' }}">Cooking Hot</span>
+              <span class="text-[10px] text-gray-400">Pure cow ghee</span>
+            </div>
+
+            <!-- Step 3: Out for Delivery -->
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ 'bg-orange-600 text-white shadow-md pulse-live' if status_step == 3 else ('bg-orange-600 text-white' if status_step > 3 else 'bg-gray-100 text-gray-400') }}">
+                🛵
+              </div>
+              <span class="text-xs font-bold mt-2 {{ 'text-orange-600' if status_step == 3 else 'text-gray-800' }}">On the Way</span>
+              <span class="text-[10px] text-gray-400">Thermal insulation</span>
+            </div>
+
+            <!-- Step 4: Delivered -->
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm {{ 'bg-green-600 text-white shadow-md' if status_step == 4 else 'bg-gray-100 text-gray-400' }}">
+                ✅
+              </div>
+              <span class="text-xs font-bold mt-2 {{ 'text-green-700' if status_step == 4 else 'text-gray-800' }}">Delivered</span>
+              <span class="text-[10px] text-gray-400">Enjoy your meal!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-6 bg-white">
+          <!-- Delivery Details -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Delivery Information</h4>
+            <div class="text-xs text-gray-700 space-y-1.5 p-4 rounded-2xl bg-orange-50/40 border border-orange-100">
+              <p><strong class="text-gray-900">Area:</strong> {{ order.delivery_area }} ({{ order.pincode or 'Nagpur' }})</p>
+              <p><strong class="text-gray-900">Address:</strong> {{ order.delivery_address }}</p>
+              {% if order.landmark %}<p><strong class="text-gray-900">Landmark:</strong> {{ order.landmark }}</p>{% endif %}
+              <p><strong class="text-gray-900">Meal Slot:</strong> <span class="capitalize font-semibold text-orange-600">{{ order.delivery_slot }} ({{ order.delivery_date }})</span></p>
+              <p><strong class="text-gray-900">Phone:</strong> {{ order.customer_phone }}</p>
+              {% if order.special_instructions %}
+                <p class="pt-1 text-gray-600 italic">"{{ order.special_instructions }}"</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Items Ordered -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider">Tiffin Items</h4>
+            <div class="divide-y divide-gray-100 border border-gray-100 rounded-2xl p-4">
+              {% for it in order.items %}
+                <div class="flex justify-between items-center py-2 text-xs">
+                  <div>
+                    <span class="font-bold text-gray-800">{{ it.item_name }}</span>
+                    <span class="text-gray-400 text-[11px] block">Qty: {{ it.quantity }}</span>
+                  </div>
+                  <span class="font-bold text-gray-900">₹{{ "%.0f"|format(it.total_price) }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="p-6 bg-gray-50 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
+          <button onclick="Chatbot.handleSend('Where is my order {{ order.order_number }}?')" class="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1">
+            <span>💬 Ask TiffinBot rider update</span>
+          </button>
+          <a href="{{ url_for('main.menu') }}" class="px-5 py-2.5 bg-orange-600 text-white rounded-xl text-xs font-bold hover:bg-orange-700 transition">
+            Order Again / Browse Menu
+          </a>
+        </div>
+      </div>
+
+    {% elif searched_number %}
+      <div class="bg-white rounded-3xl p-12 text-center border border-orange-100 shadow-md space-y-4">
+        <span class="text-5xl block">🔍</span>
+        <h3 class="text-lg font-bold text-gray-800">No order found matching "{{ searched_number }}"</h3>
+        <p class="text-xs text-gray-500 max-w-sm mx-auto">Please check the order number sent to your phone via SMS/WhatsApp or try entering your 10-digit phone number.</p>
+        <div class="pt-2">
+          <a href="{{ url_for('order.track_order', order_number='TF-1001') }}" class="inline-block px-4 py-2 bg-orange-50 text-orange-800 border border-orange-200 rounded-xl text-xs font-bold hover:bg-orange-100 transition">
+            Click here to view Demo Order TF-1001
+          </a>
+        </div>
+      </div>
+    {% else %}
+      <div class="bg-white rounded-3xl p-12 text-center border border-orange-100 shadow-md space-y-4">
+        <span class="text-5xl block">🛵</span>
+        <h3 class="text-lg font-bold text-gray-800">Track your hot meal in real-time</h3>
+        <p class="text-xs text-gray-500 max-w-sm mx-auto">Enter your Order ID (e.g. TF-1001) in the search box above to view your kitchen preparation and rider status.</p>
+        <div class="pt-2">
+          <a href="{{ url_for('order.track_order', order_number='TF-1001') }}" class="inline-block px-4 py-2 bg-orange-600 text-white rounded-xl text-xs font-bold hover:bg-orange-700 transition">
+            View Sample Order Tracker
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

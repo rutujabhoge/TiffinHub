@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Kitchen Admin Dashboard | TiffinHub{% endblock %}
+
+{% block content %}
+<section class="py-10 bg-gray-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Kitchen & Logistics HQ</span>
+        <h1 class="text-3xl font-black mt-1">Admin Command Center</h1>
+        <p class="text-xs text-gray-400">Live order statuses, cooking schedule, and subscriber dispatches.</p>
+      </div>
+
+      <!-- Admin Nav Sub-bar -->
+      <div class="flex items-center gap-2">
+        <a href="{{ url_for('admin.dashboard') }}" class="px-3.5 py-2 rounded-xl bg-orange-600 text-white text-xs font-bold shadow-sm">
+          Dashboard
+        </a>
+        <a href="{{ url_for('admin.orders') }}" class="px-3.5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold border border-gray-700 transition">
+          Orders (Live Dispatch)
+        </a>
+        <a href="{{ url_for('admin.menu') }}" class="px-3.5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold border border-gray-700 transition">
+          Daily Menu Editor
+        </a>
+        <a href="{{ url_for('admin.subscriptions') }}" class="px-3.5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold border border-gray-700 transition">
+          Subscribers
+        </a>
+        <a href="{{ url_for('admin.donations') }}" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold border border-emerald-600 transition">
+          NGO Transfers 🤝
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Metrics Overview -->
+<section class="py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="p-6 bg-white rounded-3xl border border-orange-100 shadow-md space-y-2">
+        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Revenue</span>
+        <h3 class="text-3xl font-black text-gray-900">₹{{ "%.0f"|format(total_revenue) }}</h3>
+        <p class="text-[11px] text-green-600 font-semibold">Across single orders & plans</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-3xl border border-orange-100 shadow-md space-y-2">
+        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Orders</span>
+        <h3 class="text-3xl font-black text-gray-900">{{ total_orders }}</h3>
+        <p class="text-[11px] text-orange-600 font-semibold">{{ today_orders }} scheduled for today</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-3xl border border-orange-100 shadow-md space-y-2">
+        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Kitchen Preparing</span>
+        <h3 class="text-3xl font-black text-amber-600">{{ pending_kitchen }}</h3>
+        <p class="text-[11px] text-gray-500">Orders placed / on the gas stove</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-3xl border border-orange-100 shadow-md space-y-2">
+        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Active Subscribers</span>
+        <h3 class="text-3xl font-black text-green-600">{{ active_subscriptions }}</h3>
+        <p class="text-[11px] text-gray-500">Daily recurring lunch/dinner</p>
+      </div>
+
+      <div class="p-6 bg-emerald-50/50 rounded-3xl border border-emerald-200 shadow-md space-y-2 sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Nagpur NGO Food Sharing Impact</span>
+          <h3 class="text-2xl font-black text-emerald-700 mt-0.5">{{ total_donated_meals }} Meals Shared • {{ scheduled_donations }} Pending Dispatch</h3>
+        </div>
+        <a href="{{ url_for('admin.donations') }}" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+          Manage NGO Dispatches →
+        </a>
+      </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="bg-white rounded-3xl border border-orange-100 shadow-lg overflow-hidden">
+      <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-gray-900">Live Incoming Orders</h2>
+          <p class="text-xs text-gray-500">Manage status and delivery updates</p>
+        </div>
+        <a href="{{ url_for('admin.orders') }}" class="text-xs font-bold text-orange-600 hover:underline">
+          View All Orders →
+        </a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-gray-50 text-gray-400 uppercase tracking-wider border-b border-gray-100">
+            <tr>
+              <th class="py-3 px-6">Order #</th>
+              <th class="py-3 px-6">Customer</th>
+              <th class="py-3 px-6">Area & Slot</th>
+              <th class="py-3 px-6">Amount</th>
+              <th class="py-3 px-6">Status</th>
+              <th class="py-3 px-6 text-right">Quick Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            {% for ord in recent_orders %}
+              <tr class="hover:bg-orange-50/30 transition">
+                <td class="py-4 px-6 font-bold text-gray-900">{{ ord.order_number }}</td>
+                <td class="py-4 px-6">
+                  <span class="font-bold text-gray-800 block">{{ ord.customer_name }}</span>
+                  <span class="text-gray-400">{{ ord.customer_phone }}</span>
+                </td>
+                <td class="py-4 px-6">
+                  <span class="font-bold text-orange-600 capitalize">{{ ord.delivery_slot }}</span>
+                  <span class="text-gray-500 block">{{ ord.delivery_area }}</span>
+                </td>
+                <td class="py-4 px-6 font-extrabold text-gray-900">₹{{ "%.0f"|format(ord.total_amount) }}</td>
+                <td class="py-4 px-6">
+                  <span class="px-2.5 py-1 rounded-full font-bold text-[10px] uppercase {{ 'bg-amber-100 text-amber-800' if ord.status in ['placed', 'cooking'] else ('bg-blue-100 text-blue-800' if ord.status == 'out_for_delivery' else 'bg-green-100 text-green-800') }}">
+                    {{ ord.status }}
+                  </span>
+                </td>
+                <td class="py-4 px-6 text-right">
+                  <form action="{{ url_for('admin.update_order_status', order_id=ord.id) }}" method="POST" class="inline-flex items-center gap-1">
+                    <select name="status" onchange="this.form.submit()" class="px-2 py-1 bg-gray-50 border border-gray-200 rounded-lg text-xs font-semibold focus:outline-none">
+                      <option value="placed" {{ 'selected' if ord.status == 'placed' }}>Placed</option>
+                      <option value="cooking" {{ 'selected' if ord.status == 'cooking' }}>Cooking</option>
+                      <option value="out_for_delivery" {{ 'selected' if ord.status == 'out_for_delivery' }}>Out for Delivery</option>
+                      <option value="delivered" {{ 'selected' if ord.status == 'delivered' }}>Delivered</option>
+                      <option value="cancelled" {{ 'selected' if ord.status == 'cancelled' }}>Cancelled</option>
+                    </select>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

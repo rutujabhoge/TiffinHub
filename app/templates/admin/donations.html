@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}NGO Meal Transfers | Admin TiffinHub{% endblock %}
+
+{% block content %}
+<section class="py-8 bg-gray-900 text-white border-b border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-black">Nagpur NGO Food Transfers & Donations</h1>
+      <p class="text-xs text-gray-400">Dispatch skipped subscriber tiffins and sponsored meals to partner shelters.</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="{{ url_for('admin.dashboard') }}" class="px-3.5 py-1.5 rounded-xl bg-gray-800 text-gray-300 text-xs font-bold hover:bg-gray-700">← Back to Dashboard</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <!-- Filter pills -->
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-bold text-gray-400">Filter Status:</span>
+      <a href="{{ url_for('admin.donations', status='all') }}" class="px-3 py-1 rounded-xl text-xs font-bold transition {{ 'bg-emerald-600 text-white' if status_filter == 'all' else 'bg-gray-100 text-gray-700' }}">All</a>
+      <a href="{{ url_for('admin.donations', status='scheduled') }}" class="px-3 py-1 rounded-xl text-xs font-bold transition {{ 'bg-amber-600 text-white' if status_filter == 'scheduled' else 'bg-gray-100 text-gray-700' }}">Scheduled</a>
+      <a href="{{ url_for('admin.donations', status='picked_up') }}" class="px-3 py-1 rounded-xl text-xs font-bold transition {{ 'bg-blue-600 text-white' if status_filter == 'picked_up' else 'bg-gray-100 text-gray-700' }}">Picked Up</a>
+      <a href="{{ url_for('admin.donations', status='delivered_to_ngo') }}" class="px-3 py-1 rounded-xl text-xs font-bold transition {{ 'bg-emerald-600 text-white' if status_filter == 'delivered_to_ngo' else 'bg-gray-100 text-gray-700' }}">Delivered to NGO</a>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-emerald-100 shadow-lg overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-gray-50 text-gray-400 uppercase tracking-wider border-b border-gray-100">
+            <tr>
+              <th class="py-3 px-6">Donation #</th>
+              <th class="py-3 px-6">Donor / Subscriber</th>
+              <th class="py-3 px-6">Nagpur Partner NGO</th>
+              <th class="py-3 px-6">Date & Slot</th>
+              <th class="py-3 px-6">Meals</th>
+              <th class="py-3 px-6 text-right">Dispatch Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            {% for don in donations %}
+              <tr class="hover:bg-emerald-50/20 transition">
+                <td class="py-4 px-6 font-bold text-gray-900">
+                  {{ don.donation_number }}
+                  <span class="block text-[10px] text-gray-400 font-normal">
+                    {{ don.source_type.replace('_', ' ')|title }}
+                  </span>
+                </td>
+                <td class="py-4 px-6">
+                  <strong class="text-gray-900 block">{{ don.donor_name }}</strong>
+                  <span class="text-gray-500">{{ don.donor_phone }}</span>
+                  {% if don.subscription_number %}
+                    <span class="block text-[10px] text-orange-600 font-semibold">Sub: {{ don.subscription_number }}</span>
+                  {% endif %}
+                </td>
+                <td class="py-4 px-6">
+                  <strong class="text-emerald-800 block">{{ don.ngo.name }}</strong>
+                  <span class="text-gray-500">{{ don.ngo.area }}, Nagpur</span>
+                </td>
+                <td class="py-4 px-6">
+                  <span class="font-bold text-gray-800 block">{{ don.meal_date }}</span>
+                  <span class="text-orange-600 uppercase text-[10px] font-bold">{{ don.meal_slot }}</span>
+                </td>
+                <td class="py-4 px-6">
+                  <strong class="text-gray-900">{{ don.meals_count }} meal(s)</strong>
+                  <span class="block text-[10px] text-gray-400">{{ don.food_description }}</span>
+                </td>
+                <td class="py-4 px-6 text-right">
+                  <form action="{{ url_for('admin.update_donation_status', donation_id=don.id) }}" method="POST">
+                    <select name="status" onchange="this.form.submit()" class="px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold focus:outline-none focus:border-emerald-500">
+                      <option value="scheduled" {{ 'selected' if don.status == 'scheduled' }}>Scheduled</option>
+                      <option value="picked_up" {{ 'selected' if don.status == 'picked_up' }}>Picked Up</option>
+                      <option value="delivered_to_ngo" {{ 'selected' if don.status == 'delivered_to_ngo' }}>Delivered to NGO</option>
+                    </select>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

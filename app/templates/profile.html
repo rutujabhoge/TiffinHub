@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+
+{% block title %}My Dabba & Pause Subscription | TiffinHub{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-white border-b border-orange-100">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+    <span class="text-xs font-bold text-orange-600 uppercase tracking-widest">Customer Portal</span>
+    <h1 class="text-3xl sm:text-4xl font-black text-gray-900">Manage Your Dabba Subscription</h1>
+    <p class="text-xs text-gray-500 max-w-md mx-auto">
+      Going out of town? Pause your delivery with 1 click. Paused meals extend your validity automatically!
+    </p>
+
+    <!-- Phone lookup -->
+    <form action="{{ url_for('order.profile') }}" method="GET" class="max-w-md mx-auto flex items-center gap-2 pt-2">
+      <input 
+        type="tel" 
+        name="phone" 
+        value="{{ phone }}" 
+        placeholder="Enter your 10-digit phone number..." 
+        class="flex-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl text-sm focus:border-orange-500 focus:bg-white focus:outline-none shadow-xs font-medium"
+      />
+      <button type="submit" class="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-2xl font-bold text-sm shadow-md shadow-orange-500/20 transition">
+        Lookup 🔎
+      </button>
+    </form>
+    {% if not phone %}
+      <p class="text-xs text-gray-400">Showing active subscriptions. You can test with phone: <strong class="text-orange-600">9876543210</strong></p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <!-- Active Subscriptions -->
+    <div class="space-y-6">
+      <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+        <span>📦</span>
+        <span>Active Subscriptions</span>
+      </h2>
+
+      {% if subscriptions %}
+        <div class="space-y-6">
+          {% for sub in subscriptions %}
+            <div class="bg-white rounded-3xl border border-orange-100 shadow-xl overflow-hidden p-7 space-y-6">
+              <!-- Header -->
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-4">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-xl font-black text-gray-900">{{ sub.plan.name }}</h3>
+                    <span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-green-100 text-green-700">
+                      {{ sub.status.upper() }}
+                    </span>
+                  </div>
+                  <p class="text-xs text-gray-400 mt-0.5">Sub ID: <strong>{{ sub.subscription_number }}</strong> • Subscriber: {{ sub.customer_name }} ({{ sub.customer_phone }})</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs text-gray-400 block">Meal Slot:</span>
+                  <span class="text-sm font-bold text-orange-600 capitalize">{{ sub.meal_slot }} ({{ sub.duration }})</span>
+                </div>
+              </div>
+
+              <!-- Progress bar -->
+              <div>
+                <div class="flex justify-between text-xs text-gray-600 mb-1.5 font-semibold">
+                  <span>Delivered Meals: {{ sub.meals_delivered }} of {{ sub.total_meals }}</span>
+                  <span>Valid until: {{ sub.end_date or 'Ongoing' }}</span>
+                </div>
+                <div class="w-full bg-gray-100 h-3 rounded-full overflow-hidden">
+                  {% set pct = (sub.meals_delivered / sub.total_meals * 100)|round if sub.total_meals > 0 else 0 %}
+                  <div class="bg-gradient-to-r from-orange-500 to-amber-500 h-full rounded-full transition-all" style="width: {{ pct }}%"></div>
+                </div>
+              </div>
+
+              <!-- Transfer Today's Tiffin to NGO Tool -->
+              <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+                <div>
+                  <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-1.5">
+                    <span>🤝</span>
+                    <span>Not Eating Today's Tiffin? Transfer It to a Nagpur NGO!</span>
+                  </h4>
+                  <p class="text-[11px] text-emerald-800/80">Instead of wasting today's meal, route it directly to a local shelter or orphanage.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <select id="donate-ngo-{{ sub.subscription_number }}" class="flex-1 min-w-[200px] px-3 py-2 bg-white border border-emerald-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500">
+                    {% for ngo in ngos %}
+                      <option value="{{ ngo.id }}">{{ ngo.name }} ({{ ngo.area }})</option>
+                    {% endfor %}
+                  </select>
+                  <input 
+                    type="date" 
+                    id="donate-date-{{ sub.subscription_number }}" 
+                    value="{{ today_date }}" 
+                    class="px-3 py-2 bg-white border border-emerald-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500"
+                  />
+                  <button 
+                    type="button"
+                    onclick="donateMealToNgo('{{ sub.subscription_number }}')" 
+                    class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer"
+                  >
+                    🤝 Transfer to NGO
+                  </button>
+                </div>
+
+                {% set donated_list = sub.get_donated_dates_list() %}
+                <div class="pt-1 flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-emerald-900">NGO Transferred Dates:</span>
+                  {% if donated_list %}
+                    {% for ddate in donated_list %}
+                      <span class="inline-flex items-center gap-1 px-3 py-1 bg-white border border-emerald-300 text-emerald-800 rounded-full text-xs font-bold shadow-xs">
+                        🤝 {{ ddate }} (Sent to NGO)
+                      </span>
+                    {% endfor %}
+                  {% else %}
+                    <span class="text-xs text-emerald-700/70 italic">No meals transferred yet.</span>
+                  {% endif %}
+                </div>
+              </div>
+
+              <!-- Pause / Resume Tool -->
+              <div class="p-5 rounded-2xl bg-orange-50/50 border border-orange-100 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4 class="font-bold text-gray-900 text-sm flex items-center gap-1.5">
+                      <span>⏸️</span>
+                      <span>Skip / Pause Delivery Dates</span>
+                    </h4>
+                    <p class="text-[11px] text-gray-500">Pick any date you're away. Your subscription automatically extends by 1 day!</p>
+                  </div>
+                </div>
+
+                <!-- Add date to pause -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <input 
+                    type="date" 
+                    id="pause-date-{{ sub.subscription_number }}" 
+                    class="px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-orange-500"
+                  />
+                  <button 
+                    onclick="pauseDate('{{ sub.subscription_number }}')" 
+                    class="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition shadow-xs"
+                  >
+                    + Pause This Date
+                  </button>
+                </div>
+
+                <!-- List of currently paused dates -->
+                <div class="pt-2">
+                  <span class="text-xs font-bold text-gray-700 block mb-2">Currently Paused Dates:</span>
+                  <div id="paused-dates-list-{{ sub.subscription_number }}" class="flex flex-wrap gap-2">
+                    {% set paused_list = sub.get_paused_dates_list() %}
+                    {% if paused_list %}
+                      {% for pdate in paused_list %}
+                        <span class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-red-200 text-red-700 rounded-full text-xs font-bold shadow-xs">
+                          <span>📅 {{ pdate }}</span>
+                          <button onclick="resumeDate('{{ sub.subscription_number }}', '{{ pdate }}')" class="hover:text-red-900 font-black text-sm" title="Resume delivery for this day">✕</button>
+                        </span>
+                      {% endfor %}
+                    {% else %}
+                      <span class="text-xs text-gray-400 italic">No dates paused. Daily delivery is active!</span>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Address & notes -->
+              <div class="text-xs text-gray-500 border-t border-gray-100 pt-3 flex flex-wrap justify-between gap-2">
+                <span>📍 Delivering to: <strong>{{ sub.delivery_area }}</strong>, {{ sub.delivery_address }}</span>
+                {% if sub.dietary_notes %}<span>🌱 Notes: <em>"{{ sub.dietary_notes }}"</em></span>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="bg-white rounded-3xl p-10 text-center border border-orange-100 space-y-3">
+          <span class="text-4xl block">🍱</span>
+          <h3 class="text-base font-bold text-gray-800">No active meal plan found</h3>
+          <p class="text-xs text-gray-500">Subscribe to our weekly or monthly dabba service for hassle-free daily food.</p>
+          <a href="{{ url_for('main.plans') }}" class="inline-block mt-2 px-5 py-2.5 bg-orange-600 text-white rounded-xl text-xs font-bold hover:bg-orange-700 transition">
+            Explore Subscription Plans →
+          </a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Recent NGO Meal Transfers -->
+    {% if recent_donations %}
+      <div class="space-y-4 pt-4">
+        <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+          <span>🤝</span>
+          <span>Recent NGO Meal Transfers</span>
+        </h2>
+        <div class="bg-white rounded-3xl border border-emerald-100 shadow-md divide-y divide-gray-100 overflow-hidden">
+          {% for don in recent_donations %}
+            <div class="p-5 flex flex-wrap items-center justify-between gap-4 hover:bg-emerald-50/20 transition">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-black text-gray-900 text-sm">#{{ don.donation_number }}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 uppercase">{{ don.status.replace('_', ' ') }}</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-0.5">{{ don.meal_date }} ({{ don.meal_slot|capitalize }}) • Delivered to <strong>{{ don.ngo.name }}</strong> ({{ don.ngo.area }})</p>
+              </div>
+              <span class="font-extrabold text-emerald-700 text-xs">{{ don.meals_count }} Meal(s) Shared</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Past Orders -->
+    {% if recent_orders %}
+      <div class="space-y-4 pt-6">
+        <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+          <span>🛵</span>
+          <span>Recent Single Orders</span>
+        </h2>
+
+        <div class="bg-white rounded-3xl border border-gray-100 shadow-md divide-y divide-gray-100 overflow-hidden">
+          {% for ord in recent_orders %}
+            <div class="p-5 flex flex-wrap items-center justify-between gap-4 hover:bg-orange-50/20 transition">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-black text-gray-900 text-sm">Order #{{ ord.order_number }}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-orange-100 text-orange-800 uppercase">{{ ord.status }}</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-0.5">{{ ord.created_at.strftime('%d %b %Y, %I:%M %p') }} • {{ ord.delivery_area }}</p>
+              </div>
+
+              <div class="flex items-center gap-4">
+                <span class="font-extrabold text-gray-900 text-sm">₹{{ "%.0f"|format(ord.total_amount) }}</span>
+                <a href="{{ url_for('order.track_order', order_number=ord.order_number) }}" class="px-3.5 py-1.5 bg-gray-100 hover:bg-orange-100 text-gray-800 hover:text-orange-700 rounded-xl text-xs font-bold transition">
+                  Track →
+                </a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function donateMealToNgo(subNum) {
+  const ngoSelect = document.getElementById(`donate-ngo-${subNum}`);
+  const dateInput = document.getElementById(`donate-date-${subNum}`);
+  const ngoId = ngoSelect ? ngoSelect.value : '';
+  const donateDate = dateInput ? dateInput.value : '';
+
+  if (!ngoId || !donateDate) {
+    showToast('Please select an NGO and date.', 'error');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/subscription/donate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription_number: subNum, ngo_id: ngoId, donate_date: donateDate })
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast(data.message, 'success');
+      setTimeout(() => location.reload(), 1200);
+    } else {
+      showToast(data.message || 'Could not transfer meal.', 'error');
+    }
+  } catch (e) {
+    showToast('Error transferring meal to NGO.', 'error');
+  }
+}
+
+async function pauseDate(subNum) {
+  const input = document.getElementById(`pause-date-${subNum}`);
+  const dateVal = input ? input.value : '';
+  if (!dateVal) {
+    showToast('Please select a date to pause.', 'error');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/subscription/pause', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription_number: subNum, pause_date: dateVal })
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast(data.message, 'success');
+      setTimeout(() => location.reload(), 1000);
+    } else {
+      showToast(data.message, 'error');
+    }
+  } catch (e) {
+    showToast('Error pausing date.', 'error');
+  }
+}
+
+async function resumeDate(subNum, dateVal) {
+  try {
+    const res = await fetch('/api/subscription/resume', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription_number: subNum, resume_date: dateVal })
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast(data.message, 'success');
+      setTimeout(() => location.reload(), 1000);
+    } else {
+      showToast(data.message, 'error');
+    }
+  } catch (e) {
+    showToast('Error resuming date.', 'error');
+  }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+
+{% block title %}Transfer Tiffin to NGO | Zero Food Waste Nagpur | TiffinHub{% endblock %}
+
+{% block content %}
+<!-- Hero Impact Header -->
+<section class="py-12 bg-gradient-to-br from-emerald-50 via-white to-orange-50 border-b border-emerald-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold tracking-wide">
+        <span>🤝</span>
+        <span>Zero Food Waste Initiative • Across Nagpur</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black text-gray-900 leading-tight">
+        Not Eating Today's Tiffin?<br>
+        <span class="text-emerald-700">Transfer It to a Nagpur NGO.</span>
+      </h1>
+      <p class="text-sm text-gray-600 max-w-2xl mx-auto">
+        Instead of letting your meal go to waste when plans change, route today's freshly prepared tiffin directly to verified orphanages, elderly care homes, and community shelters across Nagpur.
+      </p>
+
+      <!-- Impact Counter -->
+      <div class="inline-flex items-center gap-6 px-6 py-4 bg-white rounded-3xl border border-emerald-200 shadow-md mt-2">
+        <div class="text-left">
+          <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">Community Impact</span>
+          <span class="text-2xl font-black text-emerald-700">{{ total_meals_donated }} Meals Shared</span>
+        </div>
+        <div class="h-8 w-px bg-gray-200"></div>
+        <div class="text-left">
+          <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">Partner Shelters</span>
+          <span class="text-2xl font-black text-orange-600">{{ ngos|length }} Nagpur NGOs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Action Panels -->
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Left: Transfer Today's Subscription Tiffin -->
+    <div class="lg:col-span-7 bg-white p-8 rounded-3xl border-2 border-emerald-200 shadow-xl space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-gray-100 pb-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">For Subscribers</span>
+          <h2 class="text-2xl font-black text-gray-900 mt-1">Transfer Your Meal to an NGO</h2>
+          <p class="text-xs text-gray-500 mt-1">Lookup your subscription by phone or select an active subscription below.</p>
+        </div>
+        <span class="text-3xl">🍱</span>
+      </div>
+
+      <!-- Lookup by phone -->
+      <form action="{{ url_for('order.donate') }}" method="GET" class="flex items-center gap-2">
+        <input 
+          type="tel" 
+          name="phone" 
+          value="{{ phone }}" 
+          placeholder="Enter subscriber phone (e.g. 9876543210)" 
+          class="flex-1 px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold focus:border-emerald-500 focus:bg-white focus:outline-none"
+        />
+        <button type="submit" class="px-4 py-2.5 bg-gray-900 hover:bg-gray-800 text-white rounded-xl text-xs font-bold transition">
+          Find My Plan
+        </button>
+      </form>
+
+      {% if subscriptions %}
+        <div class="space-y-4">
+          {% for sub in subscriptions %}
+            <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-black text-gray-900 text-base">{{ sub.plan.name }} ({{ sub.subscription_number }})</h3>
+                  <p class="text-xs text-gray-600">{{ sub.customer_name }} • {{ sub.customer_phone }} • <span class="capitalize font-semibold text-emerald-700">{{ sub.meal_slot }}</span></p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">Active</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Select Nagpur NGO *</label>
+                  <select id="donate-ngo-{{ sub.subscription_number }}" class="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500">
+                    {% for ngo in ngos %}
+                      <option value="{{ ngo.id }}">{{ ngo.name }} ({{ ngo.area }})</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">Meal Date (Default: Today) *</label>
+                  <input 
+                    type="date" 
+                    id="donate-date-{{ sub.subscription_number }}" 
+                    value="{{ today_date }}" 
+                    class="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <input 
+                  type="text" 
+                  id="donate-notes-{{ sub.subscription_number }}" 
+                  placeholder="Optional note (e.g. Not eating lunch today, please share)" 
+                  class="flex-1 min-w-[200px] px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-emerald-500"
+                />
+                <button 
+                  type="button"
+                  onclick="transferTiffinToNgo('{{ sub.subscription_number }}')" 
+                  class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold shadow-md shadow-emerald-600/20 transition cursor-pointer"
+                >
+                  🤝 Transfer Tiffin to NGO
+                </button>
+              </div>
+
+              {% set donated_list = sub.get_donated_dates_list() %}
+              {% if donated_list %}
+                <div class="pt-2 border-t border-emerald-200/70 flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-bold text-emerald-800">Transferred Dates:</span>
+                  {% for ddate in donated_list %}
+                    <span class="px-2.5 py-0.5 bg-white border border-emerald-300 text-emerald-800 rounded-full text-[11px] font-bold">
+                      🤝 {{ ddate }}
+                    </span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="p-6 rounded-2xl bg-gray-50 border border-gray-200 text-center space-y-2">
+          <p class="text-sm font-bold text-gray-700">No active subscription found for this number.</p>
+          <p class="text-xs text-gray-500">Test with demo phone <strong>9876543210</strong> or sponsor a meal directly on the right!</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Right: Direct Meal Sponsorship -->
+    <div class="lg:col-span-5 bg-white p-8 rounded-3xl border border-orange-100 shadow-lg space-y-5">
+      <div class="border-b border-gray-100 pb-4">
+        <span class="text-xs font-bold text-orange-600 uppercase tracking-wider">Community Support</span>
+        <h2 class="text-xl font-black text-gray-900 mt-1">Sponsor Fresh Thalis for an NGO</h2>
+        <p class="text-xs text-gray-500 mt-1">Even without a subscription, you can donate fresh meals to any partner shelter in Nagpur.</p>
+      </div>
+
+      <form id="direct-donation-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Your Name *</label>
+          <input type="text" id="sponsor_name" required placeholder="e.g. Sneha Deshmukh" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:border-orange-500 focus:bg-white focus:outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Phone Number *</label>
+            <input type="tel" id="sponsor_phone" required placeholder="10-digit mobile" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:border-orange-500 focus:bg-white focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Number of Meals *</label>
+            <input type="number" id="sponsor_count" min="1" max="50" value="2" required class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:border-orange-500 focus:bg-white focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Select Nagpur NGO Partner *</label>
+          <select id="sponsor_ngo" required class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:border-orange-500 focus:bg-white focus:outline-none">
+            {% for ngo in ngos %}
+              <option value="{{ ngo.id }}">{{ ngo.name }} — {{ ngo.area }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Meal Slot</label>
+            <select id="sponsor_slot" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:border-orange-500 focus:bg-white focus:outline-none">
+              <option value="lunch">Lunch (12:00–1:30 PM)</option>
+              <option value="dinner">Dinner (7:30–9:00 PM)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Date</label>
+            <input type="date" id="sponsor_date" value="{{ today_date }}" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:border-orange-500 focus:bg-white focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Occasion / Message (Optional)</label>
+          <input type="text" id="sponsor_notes" placeholder="e.g. Birthday celebration meal sharing" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:border-orange-500 focus:bg-white focus:outline-none">
+        </div>
+        <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white rounded-2xl text-xs font-extrabold shadow-lg shadow-orange-500/20 transition cursor-pointer">
+          Confirm Meal Sponsorship ❤️
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Partner Nagpur NGOs -->
+<section class="py-12 bg-white border-t border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div>
+      <span class="text-xs font-bold text-emerald-700 uppercase tracking-widest">Verified Partners</span>
+      <h2 class="text-2xl font-black text-gray-900 mt-1">Our Partner NGOs Across Nagpur</h2>
+      <p class="text-xs text-gray-500">Every transferred or sponsored tiffin is dispatched directly to these verified community centers.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for ngo in ngos %}
+        <div class="p-6 rounded-3xl bg-emerald-50/40 border border-emerald-100 hover:border-emerald-300 transition space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-emerald-800 text-[10px] font-bold">{{ ngo.area }}, Nagpur</span>
+              <span class="text-xs font-black text-emerald-700">{{ ngo.meals_received }} Meals</span>
+            </div>
+            <h3 class="font-bold text-gray-900 text-base">{{ ngo.name }}</h3>
+            <p class="text-xs text-emerald-800 font-semibold">{{ ngo.focus }}</p>
+            <p class="text-[11px] text-gray-500">{{ ngo.address }}</p>
+          </div>
+          <div class="pt-3 border-t border-emerald-100 text-[11px] text-gray-500">
+            Coordinator: <strong class="text-gray-700">{{ ngo.contact_person }}</strong>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Recent Transfers Feed -->
+{% if recent_donations %}
+<section class="py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+    <h2 class="text-xl font-black text-gray-900">Recent Nagpur NGO Tiffin Transfers</h2>
+    <div class="bg-white rounded-3xl border border-gray-100 shadow-md divide-y divide-gray-100 overflow-hidden">
+      {% for don in recent_donations %}
+        <div class="p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-black text-gray-900 text-sm">#{{ don.donation_number }}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase {{ 'bg-emerald-100 text-emerald-800' if don.status == 'delivered_to_ngo' else 'bg-amber-100 text-amber-800' }}">
+                {{ don.status.replace('_', ' ') }}
+              </span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-semibold">
+                {{ 'Subscription Transfer' if don.source_type == 'subscription_transfer' else 'Community Sponsor' }}
+              </span>
+            </div>
+            <p class="text-xs text-gray-600">
+              <strong>{{ don.donor_name }}</strong> shared <strong>{{ don.meals_count }} meal(s)</strong> to <strong>{{ don.ngo.name }}</strong> ({{ don.ngo.area }})
+            </p>
+            <p class="text-[11px] text-gray-400">Date: {{ don.meal_date }} ({{ don.meal_slot|capitalize }}) • {{ don.food_description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function transferTiffinToNgo(subNum) {
+  const ngoSelect = document.getElementById(`donate-ngo-${subNum}`);
+  const dateInput = document.getElementById(`donate-date-${subNum}`);
+  const notesInput = document.getElementById(`donate-notes-${subNum}`);
+
+  const ngoId = ngoSelect ? ngoSelect.value : '';
+  const donateDate = dateInput ? dateInput.value : '';
+  const notes = notesInput ? notesInput.value.trim() : '';
+
+  if (!ngoId || !donateDate) {
+    showToast('Please select a Nagpur NGO and date.', 'error');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/subscription/donate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        subscription_number: subNum,
+        ngo_id: ngoId,
+        donate_date: donateDate,
+        notes: notes
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      showToast(data.message, 'success');
+      setTimeout(() => location.reload(), 1200);
+    } else {
+      showToast(data.message || 'Could not transfer tiffin.', 'error');
+    }
+  } catch (e) {
+    showToast('Network error while transferring tiffin.', 'error');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const sponsorForm = document.getElementById('direct-donation-form');
+  if (sponsorForm) {
+    sponsorForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        donor_name: document.getElementById('sponsor_name').value.trim(),
+        donor_phone: document.getElementById('sponsor_phone').value.trim(),
+        meals_count: document.getElementById('sponsor_count').value,
+        ngo_id: document.getElementById('sponsor_ngo').value,
+        meal_slot: document.getElementById('sponsor_slot').value,
+        meal_date: document.getElementById('sponsor_date').value,
+        notes: document.getElementById('sponsor_notes').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/donation/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast(data.message, 'success');
+          setTimeout(() => location.reload(), 1200);
+        } else {
+          showToast(data.message || 'Could not sponsor meals.', 'error');
+        }
+      } catch (err) {
+        showToast('Network error while submitting donation.', 'error');
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rutuja Bhoge — Software Developer Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Rutuja Bhoge, Information Technology undergraduate seeking an entry-level Software Developer opportunity. Skilled in Python, JavaScript, HTML, CSS, SQL, and MySQL."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Rutuja Bhoge Home">
+        <span class="brand-mark" aria-hidden="true">RB</span>
+        <span class="brand-text">Rutuja Bhoge</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Toggle color theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <a href="#contact" class="btn btn-sm btn-primary">Hire / Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero section" id="about">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Entry-Level Software Developer Roles • Open to Relocate</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="accent-text">Rutuja Bhoge</span>.
+          </h1>
+          <p class="hero-subtitle">
+            Information Technology Undergraduate &amp; Aspiring Software Developer
+          </p>
+          <p class="hero-description">
+            Information Technology undergraduate seeking an entry-level Software Developer
+            opportunity. Brings foundational knowledge of Python, SQL, and web technologies,
+            along with internship exposure and an interest in building practical software solutions.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              View Projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <button type="button" class="btn btn-ghost" id="print-resume" title="Print or save portfolio as PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Print / Save PDF
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Nagpur, Maharashtra</span>
+            </div>
+            <a href="https://github.com/rutujabhoge" target="_blank" rel="noopener noreferrer" class="meta-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>github.com/rutujabhoge</span>
+            </a>
+            <a href="https://www.linkedin.com/in/rutuja-bhoge-531801349" target="_blank" rel="noopener noreferrer" class="meta-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              <span>LinkedIn Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Quick Profile Summary">
+          <div class="profile-badge-row">
+            <div class="avatar-monogram" aria-hidden="true">RB</div>
+            <div>
+              <h2 class="card-name">Rutuja Bhoge</h2>
+              <p class="card-role">B.Tech IT (Class of 2027)</p>
+            </div>
+          </div>
+
+          <dl class="snapshot-list">
+            <div class="snapshot-item">
+              <dt>Institution</dt>
+              <dd>G.H. Raisoni College of Engineering and Management, Nagpur</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt>Academic Score</dt>
+              <dd>7.23 CGPA</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt>Primary Stack</dt>
+              <dd>Python • JavaScript • HTML &amp; CSS • SQL / MySQL</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt>Internships</dt>
+              <dd>InterPe (Web Dev) • Kodacy (AI Fundamentals)</dd>
+            </div>
+            <div class="snapshot-item">
+              <dt>Availability</dt>
+              <dd>Nagpur, Maharashtra • Open to Relocate</dd>
+            </div>
+          </dl>
+
+          <div class="soft-skills-strip" aria-label="Soft Skills">
+            <span class="mini-tag">Problem-Solving</span>
+            <span class="mini-tag">Communication</span>
+            <span class="mini-tag">Teamwork</span>
+            <span class="mini-tag">Time Management</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">Technical &amp; Soft Skills</h2>
+          <p class="section-subtitle">
+            Core programming languages, web technologies, databases, computer science fundamentals, and collaboration strengths.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="programming" role="tab" aria-selected="false">Programming &amp; Web</button>
+          <button type="button" class="filter-btn" data-filter="database" role="tab" aria-selected="false">Database &amp; Core</button>
+          <button type="button" class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Tools &amp; Soft Skills</button>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal" data-category="programming">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Programming</h3>
+            <p class="skill-desc">Writing structured, maintainable application logic and web scripts.</p>
+            <div class="chip-group">
+              <span class="chip">Python</span>
+              <span class="chip">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="programming">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3>Web Technologies</h3>
+            <p class="skill-desc">Building clean semantic interfaces, responsive layouts, and interactive views.</p>
+            <div class="chip-group">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="database">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <h3>Database</h3>
+            <p class="skill-desc">Designing relational schemas and querying structured datasets reliably.</p>
+            <div class="chip-group">
+              <span class="chip">SQL</span>
+              <span class="chip">MySQL</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="database">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <h3>Core Subjects</h3>
+            <p class="skill-desc">Foundational computer science concepts for problem solving and system thinking.</p>
+            <div class="chip-group">
+              <span class="chip">Operating Systems</span>
+              <span class="chip">Data Structures and Algorithms</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="tools">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="6" y1="3" x2="6" y2="15"></line>
+                <circle cx="18" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <path d="M18 9a9 9 0 0 1-9 9"></path>
+              </svg>
+            </div>
+            <h3>Tools</h3>
+            <p class="skill-desc">Version control, source tracking, and collaborative code management.</p>
+            <div class="chip-group">
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+            </div>
+          </article>
+
+          <article class="skill-card reveal" data-category="tools">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Soft Skills</h3>
+            <p class="skill-desc">Professional habits that support effective delivery and team collaboration.</p>
+            <div class="chip-group">
+              <span class="chip">Problem-Solving</span>
+              <span class="chip">Communication</span>
+              <span class="chip">Teamwork</span>
+              <span class="chip">Time Management</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internship Experience Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Exposure</span>
+          <h2 class="section-title">Internship Experience</h2>
+          <p class="section-subtitle">
+            Hands-on internship experience across web development and AI fundamentals.
+          </p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="exp-card reveal">
+            <div class="exp-header">
+              <div>
+                <span class="exp-badge">Internship</span>
+                <h3 class="exp-role">Web Development Intern</h3>
+                <p class="exp-org">InterPe</p>
+              </div>
+              <span class="exp-tag">Web Technologies</span>
+            </div>
+            <p class="exp-summary">
+              Gained practical internship exposure in web development workflows, building front-end interfaces and applying foundational web technologies.
+            </p>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-header">
+              <div>
+                <span class="exp-badge">Internship</span>
+                <h3 class="exp-role">AI Fundamentals Intern</h3>
+                <p class="exp-org">Kodacy</p>
+              </div>
+              <span class="exp-tag">Artificial Intelligence</span>
+            </div>
+            <p class="exp-summary">
+              Explored foundational concepts in Artificial Intelligence and practical problem-solving approaches through structured internship modules.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Selected Work</span>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-subtitle">
+            Practical software applications designed to solve everyday coordination and learning needs.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                  <line x1="6" y1="1" x2="6" y2="4"></line>
+                  <line x1="10" y1="1" x2="10" y2="4"></line>
+                  <line x1="14" y1="1" x2="14" y2="4"></line>
+                </svg>
+              </div>
+              <span class="project-type">Full-Stack Web Platform</span>
+            </div>
+
+            <h3 class="project-title">TiffinHub with Chatbot</h3>
+            <p class="project-desc">
+              A multi-vendor meal-booking and community food-donation platform connecting customers,
+              food vendors, and NGOs, with chatbot support.
+            </p>
+
+            <ul class="project-highlights">
+              <li>Multi-role ecosystem supporting customers, food vendors, and NGOs</li>
+              <li>Integrated meal-booking flow alongside community food-donation coordination</li>
+              <li>Built-in chatbot support to guide platform users</li>
+            </ul>
+
+            <div class="project-footer">
+              <div class="chip-group">
+                <span class="chip chip-sm">Multi-Vendor</span>
+                <span class="chip chip-sm">Food Donation</span>
+                <span class="chip chip-sm">Chatbot Support</span>
+              </div>
+              <a
+                href="https://github.com/rutujabhoge"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <span class="project-type">Web Reading Platform</span>
+            </div>
+
+            <h3 class="project-title">Vachanshala</h3>
+            <p class="project-desc">
+              A web-based reading platform with a user dashboard for exploring and accessing reading resources.
+            </p>
+
+            <ul class="project-highlights">
+              <li>Dedicated user dashboard for streamlined resource discovery</li>
+              <li>Clean web interface tailored for browsing and reading content</li>
+              <li>Structured navigation for easy access to reading materials</li>
+            </ul>
+
+            <div class="project-footer">
+              <div class="chip-group">
+                <span class="chip chip-sm">Web Platform</span>
+                <span class="chip chip-sm">User Dashboard</span>
+                <span class="chip chip-sm">Reading Resources</span>
+              </div>
+              <a
+                href="https://github.com/rutujabhoge"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+              >
+                GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Academic Background</span>
+          <h2 class="section-title">Education</h2>
+          <p class="section-subtitle">
+            Formal academic qualifications in Information Technology and foundational sciences.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-year">2027</span>
+                <span class="timeline-score">7.23 CGPA</span>
+              </div>
+              <h3 class="timeline-degree">B.Tech, Information Technology</h3>
+              <p class="timeline-inst">G.H. Raisoni College of Engineering and Management, Nagpur</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-year">2023</span>
+                <span class="timeline-score">61.83%</span>
+              </div>
+              <h3 class="timeline-degree">HSC (Higher Secondary Certificate)</h3>
+              <p class="timeline-inst">Wainganga Junior College, Pauni</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-year">2021</span>
+                <span class="timeline-score">78.60%</span>
+              </div>
+              <h3 class="timeline-degree">SSC (Secondary School Certificate)</h3>
+              <p class="timeline-inst">Wainganga Vidyalaya, Pauni</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="section section-alt" id="certifications">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Credentials</span>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-subtitle">
+            Verified learning programs covering generative AI and technology consulting simulations.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <div class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="cert-title">Generative AI Foundations</h3>
+              <p class="cert-issuer">upGrad × Microsoft</p>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="cert-title">Technology Job Simulation</h3>
+              <p class="cert-issuer">Deloitte × Forage</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Connect</span>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-subtitle">
+            Based in Nagpur, Maharashtra and open to relocate for entry-level Software Developer opportunities.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-card">
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:rutujabhoge65@gmail.com" class="contact-value">rutujabhoge65@gmail.com</a>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="rutujabhoge65@gmail.com"
+                  aria-label="Copy email address"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:+917498869470" class="contact-value">+91 7498869470</a>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="+91 7498869470"
+                  aria-label="Copy phone number"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="contact-item-body">
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Nagpur, Maharashtra (Open to Relocate)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-row">
+              <a
+                href="https://www.linkedin.com/in/rutuja-bhoge-531801349"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card"
+              >
+                <span>LinkedIn</span>
+                <span class="social-handle">in/rutuja-bhoge-531801349</span>
+              </a>
+              <a
+                href="https://github.com/rutujabhoge"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-card"
+              >
+                <span>GitHub</span>
+                <span class="social-handle">github.com/rutujabhoge</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form">
+            <h3 class="form-title">Send a Quick Message</h3>
+            <p class="form-subtitle">Composes an email directly to rutujabhoge65@gmail.com via your mail client.</p>
+
+            <div class="form-group">
+              <label for="sender-name">Your Name</label>
+              <input type="text" id="sender-name" name="name" placeholder="e.g., Priya Sharma" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sender-subject">Subject</label>
+              <input
+                type="text"
+                id="sender-subject"
+                name="subject"
+                placeholder="e.g., Entry-Level Software Developer Opportunity"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea
+                id="sender-message"
+                name="message"
+                rows="4"
+                placeholder="Write your message here..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Compose Email</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> Rutuja Bhoge. All rights reserved.</p>
+      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

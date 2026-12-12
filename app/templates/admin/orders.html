@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Orders | Admin TiffinHub{% endblock %}
+
+{% block content %}
+<section class="py-8 bg-gray-900 text-white border-b border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-black">All Customer Orders</h1>
+        <p class="text-xs text-gray-400">Filter, inspect, and update delivery status.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="{{ url_for('admin.dashboard') }}" class="px-3.5 py-1.5 rounded-xl bg-gray-800 text-gray-300 text-xs font-bold hover:bg-gray-700">← Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <!-- Filter status pills -->
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-bold text-gray-400">Filter Status:</span>
+      <a href="{{ url_for('admin.orders', status='all') }}" class="px-3 py-1 rounded-xl text-xs font-bold transition {{ 'bg-orange-600 text-white' if status_filter == 'all' else 'bg-gray-100 text-gray-700' }}">All</a>
+      <a href="{{ url_for('admin.orders', status='placed') }}" class="px-3 py-1 rounded-xl text-xs font-bold transition {{ 'bg-amber-600 text-white' if status_filter == 'placed' else 'bg-gray-100 text-gray-700' }}">Placed</a>
+      <a href="{{ url_for('admin.orders', status='cooking') }}" class="px-3 py-1 rounded-xl text-xs font-bold transition {{ 'bg-orange-600 text-white' if status_filter == 'cooking' else 'bg-gray-100 text-gray-700' }}">Cooking</a>
+      <a href="{{ url_for('admin.orders', status='out_for_delivery') }}" class="px-3 py-1 rounded-xl text-xs font-bold transition {{ 'bg-blue-600 text-white' if status_filter == 'out_for_delivery' else 'bg-gray-100 text-gray-700' }}">Out for Delivery</a>
+      <a href="{{ url_for('admin.orders', status='delivered') }}" class="px-3 py-1 rounded-xl text-xs font-bold transition {{ 'bg-green-600 text-white' if status_filter == 'delivered' else 'bg-gray-100 text-gray-700' }}">Delivered</a>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-3xl border border-orange-100 shadow-lg overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-gray-50 text-gray-400 uppercase tracking-wider border-b border-gray-100">
+            <tr>
+              <th class="py-3 px-6">Order ID</th>
+              <th class="py-3 px-6">Customer & Phone</th>
+              <th class="py-3 px-6">Address & Area</th>
+              <th class="py-3 px-6">Meal Slot</th>
+              <th class="py-3 px-6">Items Breakdown</th>
+              <th class="py-3 px-6">Amount & Payment</th>
+              <th class="py-3 px-6 text-right">Change Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            {% for ord in orders %}
+              <tr class="hover:bg-orange-50/20 transition">
+                <td class="py-4 px-6 font-bold text-gray-900">
+                  <a href="{{ url_for('order.track_order', order_number=ord.order_number) }}" target="_blank" class="text-orange-600 hover:underline">
+                    {{ ord.order_number }} ↗
+                  </a>
+                  <span class="block text-[10px] text-gray-400 font-normal">{{ ord.created_at.strftime('%d %b, %I:%M %p') }}</span>
+                </td>
+                <td class="py-4 px-6">
+                  <strong class="text-gray-900 block">{{ ord.customer_name }}</strong>
+                  <span class="text-gray-500">{{ ord.customer_phone }}</span>
+                </td>
+                <td class="py-4 px-6 max-w-xs">
+                  <span class="font-bold text-gray-800">{{ ord.delivery_area }}</span>
+                  <p class="text-gray-500 truncate text-[11px]">{{ ord.delivery_address }}</p>
+                  {% if ord.special_instructions %}
+                    <p class="text-amber-700 italic text-[10px]">Note: {{ ord.special_instructions }}</p>
+                  {% endif %}
+                </td>
+                <td class="py-4 px-6">
+                  <span class="font-bold text-orange-600 uppercase">{{ ord.delivery_slot }}</span>
+                  <span class="block text-gray-400 text-[10px]">{{ ord.delivery_date }}</span>
+                </td>
+                <td class="py-4 px-6">
+                  <ul class="space-y-0.5 text-[11px] text-gray-600">
+                    {% for it in ord.items %}
+                      <li>• {{ it.item_name }} (x{{ it.quantity }})</li>
+                    {% endfor %}
+                  </ul>
+                </td>
+                <td class="py-4 px-6">
+                  <strong class="text-gray-900 block text-sm">₹{{ "%.0f"|format(ord.total_amount) }}</strong>
+                  <span class="text-[10px] uppercase font-bold {{ 'text-green-600' if ord.payment_status == 'paid' else 'text-amber-600' }}">
+                    {{ ord.payment_method }} ({{ ord.payment_status }})
+                  </span>
+                </td>
+                <td class="py-4 px-6 text-right">
+                  <form action="{{ url_for('admin.update_order_status', order_id=ord.id) }}" method="POST">
+                    <select name="status" onchange="this.form.submit()" class="px-2.5 py-1.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-bold focus:outline-none focus:border-orange-500 shadow-xs">
+                      <option value="placed" {{ 'selected' if ord.status == 'placed' }}>Placed</option>
+                      <option value="cooking" {{ 'selected' if ord.status == 'cooking' }}>Cooking</option>
+                      <option value="out_for_delivery" {{ 'selected' if ord.status == 'out_for_delivery' }}>Out for Delivery</option>
+                      <option value="delivered" {{ 'selected' if ord.status == 'delivered' }}>Delivered</option>
+                      <option value="cancelled" {{ 'selected' if ord.status == 'cancelled' }}>Cancelled</option>
+                    </select>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

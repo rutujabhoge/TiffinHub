@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TiffinHub | Ghar Ka Khana, Rozana{% endblock %}</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>">
+</head>
+<body class="flex flex-col min-h-full text-gray-800 bg-[#FFFDF9] selection:bg-orange-500 selection:text-white">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white text-xs font-medium py-1.5 px-4 text-center">
+    <span>🚚 <strong>Piping Hot Homestyle Dabba</strong> Delivered Daily Across Nagpur • Pure Cow Ghee & Whole Wheat • Free Delivery Over ₹300!</span>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="{{ url_for('main.index') }}" class="flex items-center gap-2.5 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition">
+            🍲
+          </div>
+          <div>
+            <span class="text-2xl font-black tracking-tight text-gray-900 flex items-center gap-1">
+              Tiffin<span class="text-orange-600">Hub</span>
+            </span>
+            <p class="text-[10px] text-gray-500 font-medium tracking-wider uppercase">Ghar Ka Khana, Rozana</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-700">
+          <a href="{{ url_for('main.index') }}" class="hover:text-orange-600 transition">Home</a>
+          <a href="{{ url_for('main.menu') }}" class="hover:text-orange-600 transition flex items-center gap-1">
+            Weekly Menu <span class="bg-orange-100 text-orange-700 text-[10px] px-2 py-0.5 rounded-full font-bold">7 Days</span>
+          </a>
+          <a href="{{ url_for('main.plans') }}" class="hover:text-orange-600 transition">Subscription Plans</a>
+          <a href="{{ url_for('order.track_order') }}" class="hover:text-orange-600 transition flex items-center gap-1">
+            Track Order
+          </a>
+          <a href="{{ url_for('order.profile') }}" class="hover:text-orange-600 transition">Pause / My Dabba</a>
+          <a href="{{ url_for('order.donate') }}" class="hover:text-emerald-700 text-emerald-700 transition flex items-center gap-1">
+            Donate Meal 🤝
+          </a>
+          <a href="{{ url_for('admin.dashboard') }}" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1.5 rounded-lg border border-gray-200 transition">
+            Admin 🔒
+          </a>
+        </nav>
+
+        <!-- Right Action: Cart & Order CTA -->
+        <div class="flex items-center gap-3">
+          <!-- Cart Drawer Trigger Button -->
+          <button type="button" class="open-cart-btn relative p-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 transition flex items-center justify-center border border-orange-200" title="View Cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+            <span class="cart-count-badge absolute -top-1.5 -right-1.5 w-5 h-5 bg-orange-600 text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow hidden">0</span>
+          </button>
+
+          <a href="{{ url_for('main.menu') }}" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-sm shadow-md shadow-orange-500/20 hover:shadow-lg transition">
+            <span>Order Lunch/Dinner</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav" class="hidden md:hidden pb-4 pt-2 border-t border-gray-100 flex flex-col gap-3 font-semibold text-sm text-gray-700">
+        <a href="{{ url_for('main.index') }}" class="px-2 py-1.5 hover:text-orange-600">Home</a>
+        <a href="{{ url_for('main.menu') }}" class="px-2 py-1.5 hover:text-orange-600">Weekly Menu</a>
+        <a href="{{ url_for('main.plans') }}" class="px-2 py-1.5 hover:text-orange-600">Subscription Plans</a>
+        <a href="{{ url_for('order.track_order') }}" class="px-2 py-1.5 hover:text-orange-600">Track Order</a>
+        <a href="{{ url_for('order.profile') }}" class="px-2 py-1.5 hover:text-orange-600">Pause / Manage Meals</a>
+        <a href="{{ url_for('order.donate') }}" class="px-2 py-1.5 text-emerald-700 hover:text-emerald-800">Donate Meal to NGO 🤝</a>
+        <a href="{{ url_for('admin.dashboard') }}" class="px-2 py-1.5 text-xs text-gray-500">Admin Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        {% for category, message in messages %}
+          <div class="p-4 rounded-xl text-sm font-semibold flex items-center justify-between {{ 'bg-green-50 text-green-800 border border-green-200' if category == 'success' else 'bg-red-50 text-red-800 border border-red-200' }}">
+            <span>{{ message }}</span>
+            <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-gray-600 font-bold">&times;</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Page Content -->
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Slide-Out Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+    <!-- Header -->
+    <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-orange-50/50">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🍲</span>
+        <div>
+          <h3 class="font-bold text-gray-900 text-lg">Your Dabba Cart</h3>
+          <p class="text-xs text-gray-500">Freshly cooked meal items</p>
+        </div>
+      </div>
+      <button id="close-cart-btn" class="w-8 h-8 rounded-full bg-white text-gray-500 hover:text-gray-900 border border-gray-200 flex items-center justify-center font-bold text-sm shadow-sm">
+        ✕
+      </button>
+    </div>
+
+    <!-- Items List -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-3 custom-scroll">
+      <!-- Empty state -->
+      <div id="cart-empty-state" class="py-16 text-center text-gray-400 space-y-3">
+        <span class="text-5xl block">🍱</span>
+        <p class="font-medium text-gray-600">Your tiffin cart is currently empty!</p>
+        <p class="text-xs text-gray-400 max-w-xs mx-auto">Select today's special thali or add-ons to build your perfect meal.</p>
+        <a href="{{ url_for('main.menu') }}" onclick="toggleCartDrawer(false)" class="inline-block mt-2 px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition">
+          Browse Menu
+        </a>
+      </div>
+      <div id="cart-drawer-items" class="space-y-3"></div>
+    </div>
+
+    <!-- Drawer Footer / Pricing -->
+    <div class="p-5 border-t border-gray-100 bg-gray-50/80 space-y-3">
+      <div class="flex justify-between text-sm text-gray-600">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="font-bold text-gray-900">₹0</span>
+      </div>
+      <div class="flex justify-between text-sm text-gray-600">
+        <span class="flex items-center gap-1">
+          Delivery Fee
+          <span class="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.2 rounded font-semibold">Free > ₹300</span>
+        </span>
+        <span id="cart-delivery-fee" class="font-bold text-green-600">₹0</span>
+      </div>
+      <div class="flex justify-between text-base font-extrabold text-gray-900 pt-2 border-t border-gray-200">
+        <span>Estimated Total</span>
+        <span id="cart-total" class="text-orange-600 text-lg">₹0</span>
+      </div>
+
+      <a id="cart-checkout-btn" href="{{ url_for('order.checkout') }}" class="w-full py-3.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold rounded-xl shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 transition opacity-50 pointer-events-none">
+        <span>Proceed to Checkout</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+      </a>
+      <button onclick="Cart.clear()" class="w-full text-center text-xs text-gray-400 hover:text-red-500 transition py-1">
+        Clear Cart
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================================== -->
+  <!-- INTEGRATED CHATBOT FLOATING WIDGET ("TiffinBot") -->
+  <!-- ============================================== -->
+  <div id="chatbot-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <!-- Chat Window Container -->
+    <div id="chatbot-window" class="hidden scale-95 opacity-0 transition-all duration-200 origin-bottom-right mb-3 w-[360px] sm:w-[400px] h-[540px] max-h-[85vh] bg-white rounded-3xl chat-window-shadow border border-orange-100 flex flex-col overflow-hidden">
+      <!-- Chat Header -->
+      <div class="px-5 py-4 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl shadow-inner">
+              🍲
+            </div>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 border-2 border-white rounded-full"></span>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm tracking-wide flex items-center gap-1.5">
+              TiffinBot AI
+              <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-normal">Active</span>
+            </h4>
+            <p class="text-[11px] text-orange-100">Ask menu, plans, dietary advice & track</p>
+          </div>
+        </div>
+        <button id="chatbot-close-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chatbot-messages" class="flex-1 overflow-y-auto p-4 space-y-2 custom-scroll bg-gradient-to-b from-orange-50/20 to-white">
+        <!-- Welcome Message -->
+        <div class="flex gap-2.5 my-2">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+            🍲
+          </div>
+          <div class="max-w-[85%] px-4 py-3 rounded-2xl chat-bubble-bot text-sm text-gray-800 shadow-sm leading-relaxed border border-gray-100">
+            🙏 <strong>Namaste! I'm TiffinBot.</strong><br>
+            How can I help you today? Ask me about today's fresh menu, monthly plans, Jain food, or track an order!
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="chatbot-typing-indicator" class="hidden px-5 py-2 text-xs text-gray-400 flex items-center gap-1.5 italic bg-white">
+        <span class="w-2 h-2 rounded-full bg-orange-400 animate-bounce"></span>
+        <span class="w-2 h-2 rounded-full bg-orange-400 animate-bounce" style="animation-delay: 0.15s"></span>
+        <span class="w-2 h-2 rounded-full bg-orange-400 animate-bounce" style="animation-delay: 0.3s"></span>
+        <span>TiffinBot is typing...</span>
+      </div>
+
+      <!-- Suggestion Chips Scrollable Row -->
+      <div id="chatbot-chips-container" class="px-4 py-2 bg-orange-50/40 border-t border-orange-100/60 flex items-center gap-2 overflow-x-auto custom-scroll shrink-0">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <!-- Chat Input Area -->
+      <div class="p-3 bg-white border-t border-gray-100 flex items-center gap-2">
+        <input 
+          id="chatbot-input" 
+          type="text" 
+          placeholder="Ask e.g. What's in today's lunch?..." 
+          class="flex-1 px-4 py-2.5 bg-gray-50 border border-gray-200 focus:border-orange-500 focus:bg-white focus:outline-none rounded-xl text-sm transition"
+        />
+        <button 
+          id="chatbot-send-btn" 
+          class="w-10 h-10 rounded-xl bg-orange-600 hover:bg-orange-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-orange-500/20 hover:scale-105 transition"
+          title="Send message"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Chat Trigger Button -->
+    <button 
+      id="chatbot-trigger-btn" 
+      class="group relative flex items-center gap-2.5 px-5 py-3.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold rounded-full shadow-2xl shadow-orange-600/40 hover:scale-105 transition duration-300"
+    >
+      <span class="text-2xl animate-pulse">🍲</span>
+      <span class="text-sm tracking-wide">Chat with TiffinBot</span>
+      <span id="chatbot-unread-dot" class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 border-2 border-white rounded-full"></span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 pt-16 pb-12 mt-20 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <!-- Col 1: Brand -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 text-white">
+          <span class="text-3xl">🍲</span>
+          <span class="text-2xl font-black">Tiffin<span class="text-orange-500">Hub</span></span>
+        </div>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          Homestyle daily meal subscription delivering pure, healthy, and hygienic food across Nagpur. Made with pure cow ghee and 100% whole wheat.
+        </p>
+        <div class="pt-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 bg-green-900/40 border border-green-700/60 text-green-300 text-xs rounded-full font-semibold">
+            ✓ FSSAI Certified Kitchen
+          </span>
+        </div>
+      </div>
+
+      <!-- Col 2: Quick Links -->
+      <div class="space-y-3">
+        <h4 class="font-bold text-white text-base">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="{{ url_for('main.menu') }}" class="hover:text-orange-400 transition">7-Day Weekly Menu</a></li>
+          <li><a href="{{ url_for('main.plans') }}" class="hover:text-orange-400 transition">Monthly Meal Plans</a></li>
+          <li><a href="{{ url_for('order.track_order') }}" class="hover:text-orange-400 transition">Live Order Tracking</a></li>
+          <li><a href="{{ url_for('order.profile') }}" class="hover:text-orange-400 transition">Pause / Resume Tiffin</a></li>
+          <li><a href="{{ url_for('order.donate') }}" class="hover:text-emerald-400 transition">Transfer Tiffin to NGO</a></li>
+          <li><a href="{{ url_for('admin.dashboard') }}" class="hover:text-orange-400 transition">Kitchen Admin</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Delivery Timings & Areas -->
+      <div class="space-y-3">
+        <h4 class="font-bold text-white text-base">Timings & Service Areas</h4>
+        <div class="text-sm space-y-2 text-gray-400">
+          <p><strong class="text-white">Lunch Delivery:</strong> 12:00 PM – 01:30 PM</p>
+          <p><strong class="text-white">Dinner Delivery:</strong> 07:30 PM – 09:00 PM</p>
+          <div class="pt-2">
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Serving:</p>
+            <p class="text-xs text-gray-400">Dharampeth, Sitabuldi, Sadar, Civil Lines, Pratap Nagar, Manish Nagar, MIHAN & nearby hubs.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 4: Contact & Support -->
+      <div class="space-y-3">
+        <h4 class="font-bold text-white text-base">Contact & Support</h4>
+        <div class="space-y-2 text-sm text-gray-400">
+          <p class="flex items-center gap-2">
+            <span>📞</span> <span>+91 98765 43210</span>
+          </p>
+          <p class="flex items-center gap-2">
+            <span>💬</span> <span>WhatsApp: +91 98765 43210</span>
+          </p>
+          <p class="flex items-center gap-2">
+            <span>✉️</span> <span>support@tiffinhub.local</span>
+          </p>
+          <p class="text-xs text-gray-500 pt-2">
+            Order cutoff: 10 AM for Lunch, 5 PM for Dinner.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-gray-800 text-center text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p>© 2026 TiffinHub Technologies. Handcrafted with ❤️ for healthy living.</p>
+      <p>Built with Python, Flask & Intelligent Chatbot Engine.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+
+{% block title %}TiffinHub | Fresh Homestyle Dabba Delivery & Meal Subscription{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Hero Text -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 border border-orange-200 text-orange-800 text-xs font-bold tracking-wide">
+          <span>✨</span>
+          <span>Nagpur's Most Loved Homestyle Tiffin Service</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 tracking-tight leading-[1.15]">
+          Ghar Ka Khana,<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700">Delivered Fresh & Hot.</span>
+        </h1>
+
+        <p class="text-lg text-gray-600 max-w-xl leading-relaxed">
+          Craving authentic, wholesome Indian food? Enjoy healthy daily lunch and dinner prepared with pure cow ghee, whole wheat phulkas, and zero artificial preservatives.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="{{ url_for('main.menu') }}" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-extrabold text-base shadow-xl shadow-orange-500/30 hover:scale-[1.02] transition">
+            Order Today's Special 🍲
+          </a>
+          <a href="{{ url_for('main.plans') }}" class="px-7 py-4 rounded-2xl bg-white hover:bg-orange-50/60 text-gray-800 font-bold text-base border-2 border-orange-200 hover:border-orange-400 shadow-sm transition">
+            View Monthly Plans 📦
+          </a>
+        </div>
+
+        <!-- Badges / Trust points -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-orange-100/80">
+          <div>
+            <p class="text-2xl font-black text-orange-600">100%</p>
+            <p class="text-xs text-gray-500 font-medium">Pure Cow Ghee</p>
+          </div>
+          <div>
+            <p class="text-2xl font-black text-orange-600">1-Click</p>
+            <p class="text-xs text-gray-500 font-medium">Easy Pause/Resume</p>
+          </div>
+          <div>
+            <p class="text-2xl font-black text-orange-600">4.9 ★</p>
+            <p class="text-xs text-gray-500 font-medium">10,000+ Happy Meals</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Hero Image Showcase -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <!-- Background decoration -->
+          <div class="absolute -inset-4 bg-gradient-to-tr from-orange-500/20 to-amber-500/20 rounded-3xl blur-2xl transform rotate-3"></div>
+          
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+            <img 
+              src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1000&auto=format&fit=crop&q=80" 
+              alt="Indian Thali" 
+              class="w-full h-80 sm:h-96 object-cover hover:scale-105 transition duration-500"
+            />
+            <!-- Overlay floating card -->
+            <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-orange-100 shadow-lg flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold text-orange-600 uppercase tracking-wider">Today's Special</span>
+                <h4 class="font-bold text-gray-900 text-sm">Royal Homestyle Thali</h4>
+                <p class="text-xs text-gray-500">Paneer Lababdar • Dal Tadka • 4 Ghee Phulkas</p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-gray-400 block line-through">₹160</span>
+                <span class="text-lg font-black text-orange-600">₹130</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose TiffinHub Feature Grid -->
+<section class="py-16 bg-white border-y border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+      <h2 class="text-xs font-bold text-orange-600 uppercase tracking-widest">Why Choose TiffinHub</h2>
+      <p class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">The Best Dabba Experience in Town</p>
+      <p class="text-gray-600 text-sm">We cook with the same care, hygiene, and love as your family kitchen at home.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Feature 1 -->
+      <div class="p-6 rounded-2xl bg-orange-50/40 border border-orange-100 hover:border-orange-300 hover:shadow-lg transition space-y-3">
+        <div class="w-12 h-12 rounded-xl bg-orange-600 text-white flex items-center justify-center text-2xl shadow-md shadow-orange-500/20">
+          🌿
+        </div>
+        <h3 class="font-bold text-gray-900 text-lg">Pure & Authentic Taste</h3>
+        <p class="text-gray-600 text-xs leading-relaxed">
+          Cooked fresh daily with pure cow ghee, stone-ground whole wheat chakki atta, and zero palm oil or chemical preservatives.
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="p-6 rounded-2xl bg-orange-50/40 border border-orange-100 hover:border-orange-300 hover:shadow-lg transition space-y-3">
+        <div class="w-12 h-12 rounded-xl bg-amber-600 text-white flex items-center justify-center text-2xl shadow-md shadow-amber-500/20">
+          ⏸️
+        </div>
+        <h3 class="font-bold text-gray-900 text-lg">1-Click Pause & Resume</h3>
+        <p class="text-gray-600 text-xs leading-relaxed">
+          Traveling or dining out? Pause your delivery anytime through our portal. Paused meals extend your subscription automatically!
+        </p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="p-6 rounded-2xl bg-orange-50/40 border border-orange-100 hover:border-orange-300 hover:shadow-lg transition space-y-3">
+        <div class="w-12 h-12 rounded-xl bg-green-600 text-white flex items-center justify-center text-2xl shadow-md shadow-green-500/20">
+          🍱
+        </div>
+        <h3 class="font-bold text-gray-900 text-lg">304 Stainless Steel Dabbas</h3>
+        <p class="text-gray-600 text-xs leading-relaxed">
+          Hygienic, leak-proof food-grade stainless steel dabbas delivered in insulated thermal cases so your food arrives piping hot.
+        </p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="p-6 rounded-2xl bg-orange-50/40 border border-orange-100 hover:border-orange-300 hover:shadow-lg transition space-y-3">
+        <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-md shadow-indigo-500/20">
+          🤖
+        </div>
+        <h3 class="font-bold text-gray-900 text-lg">AI Meal Assistant</h3>
+        <p class="text-gray-600 text-xs leading-relaxed">
+          Our built-in <strong>TiffinBot</strong> is always ready! Ask for today's menu, customize spice levels, or track delivery in seconds.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Today's Special Thalis (Quick Order) -->
+<section class="py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-orange-600 animate-ping"></span>
+          <span class="text-xs font-bold text-orange-600 uppercase tracking-widest">Live Menu</span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Today's Featured Dabbas ({{ today_weekday }})</h2>
+        <p class="text-gray-600 text-sm">Freshly cooked for lunch & dinner. Order as a single meal or start a plan.</p>
+      </div>
+      <a href="{{ url_for('main.menu') }}" class="inline-flex items-center gap-1.5 text-orange-600 hover:text-orange-700 font-bold text-sm">
+        <span>View Full 7-Day Weekly Menu</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for item in today_items %}
+        <div class="bg-white rounded-3xl overflow-hidden border border-orange-100 shadow-md hover:shadow-xl transition flex flex-col group">
+          <div class="relative h-52 overflow-hidden bg-gray-100">
+            <img 
+              src="{{ item.image_url }}" 
+              alt="{{ item.name }}" 
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <!-- Dietary Tag -->
+            <div class="absolute top-3 left-3">
+              {% if item.dietary_type == 'veg' %}
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold badge-veg flex items-center gap-1.5 shadow-sm">
+                  <span class="symbol-veg"></span> Pure Veg
+                </span>
+              {% elif item.dietary_type == 'jain' %}
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold badge-jain flex items-center gap-1.5 shadow-sm">
+                  <span class="symbol-veg"></span> Jain Special
+                </span>
+              {% elif item.dietary_type == 'fitness' %}
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold badge-fitness flex items-center gap-1.5 shadow-sm">
+                  💪 High Protein ({{ item.protein_g }}g)
+                </span>
+              {% else %}
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold badge-nonveg flex items-center gap-1.5 shadow-sm">
+                  <span class="symbol-nonveg"></span> Non-Veg
+                </span>
+              {% endif %}
+            </div>
+
+            <!-- Meal Type Slot Badge -->
+            <div class="absolute top-3 right-3 bg-black/70 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+              {{ item.meal_type.capitalize() }}
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-bold text-gray-900 text-lg group-hover:text-orange-600 transition">{{ item.name }}</h3>
+              <p class="text-xs text-gray-500 mt-1 line-clamp-2">{{ item.description }}</p>
+              
+              <!-- Contents breakdown -->
+              {% if item.items_breakdown %}
+                <div class="mt-3 p-2.5 bg-orange-50/60 rounded-xl border border-orange-100 text-xs text-gray-700">
+                  <span class="font-semibold text-orange-800">Includes:</span> {{ item.items_breakdown }}
+                </div>
+              {% endif %}
+
+              <div class="flex items-center gap-4 text-xs text-gray-400 mt-3">
+                <span>🔥 {{ item.calories }} kcal</span>
+                <span>🥩 {{ item.protein_g }}g protein</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+              <div>
+                <span class="text-xs text-gray-400 block">Single Meal</span>
+                <span class="text-2xl font-black text-gray-900">₹{{ "%.0f"|format(item.price) }}</span>
+              </div>
+              <button 
+                onclick="Cart.addItem('{{ item.id }}', '{{ item.name }}', {{ item.price }}, '{{ item.image_url }}', '{{ item.category }}')"
+                class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-md shadow-orange-500/20 flex items-center gap-1.5 transition active:scale-95"
+              >
+                <span>+ Add to Dabba</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Subscription Plans Highlight -->
+<section class="py-16 bg-gradient-to-b from-white to-orange-50/50 border-t border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+      <h2 class="text-xs font-bold text-orange-600 uppercase tracking-widest">Convenient Subscriptions</h2>
+      <p class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">Flexible Daily, Weekly & Monthly Plans</p>
+      <p class="text-gray-600 text-sm">Save up to 20% compared to daily orders. Pause any day with zero penalty.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for plan in plans %}
+        <div class="bg-white rounded-3xl p-6 border-2 {{ 'border-orange-500 shadow-xl relative' if loop.index == 2 else 'border-orange-100 shadow-md' }} flex flex-col justify-between hover:shadow-xl transition">
+          {% if plan.badge %}
+            <div class="inline-block self-start px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wide {{ 'bg-orange-600 text-white' if loop.index == 2 else 'bg-orange-100 text-orange-800' }} mb-3">
+              {{ plan.badge }}
+            </div>
+          {% endif %}
+
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-xl font-black text-gray-900">{{ plan.name }}</h3>
+              <p class="text-xs text-gray-500 mt-1">{{ plan.tagline }}</p>
+            </div>
+
+            <div class="p-3 bg-orange-50/50 rounded-2xl border border-orange-100">
+              <span class="text-xs text-gray-500">Starting from</span>
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-black text-orange-600">₹{{ "%.0f"|format(plan.price_per_meal) }}</span>
+                <span class="text-xs text-gray-500 font-semibold">/ meal</span>
+              </div>
+              <p class="text-[11px] text-green-700 font-semibold mt-1">Monthly: ₹{{ "%.0f"|format(plan.monthly_price) }} (Save {{ plan.savings_pct }}%)</p>
+            </div>
+
+            <ul class="space-y-2 text-xs text-gray-600 pt-2">
+              {% for feature in plan.to_dict()['features'] %}
+                <li class="flex items-center gap-2">
+                  <span class="text-green-600 font-bold">✓</span>
+                  <span>{{ feature }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-gray-100">
+            <a href="{{ url_for('order.checkout', plan_id=plan.id) }}" class="w-full py-3 rounded-xl {{ 'bg-orange-600 hover:bg-orange-700 text-white shadow-md shadow-orange-500/20' if loop.index == 2 else 'bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200' }} font-bold text-xs flex items-center justify-center gap-1 transition">
+              <span>Subscribe Plan</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="{{ url_for('main.plans') }}" class="inline-flex items-center gap-2 font-bold text-sm text-orange-600 hover:text-orange-700">
+        <span>Compare All Plan Details & Pause Policies</span>
+        <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Zero Waste NGO Tiffin Transfer Banner -->
+<section class="py-12 bg-emerald-50 border-t border-emerald-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl p-8 border border-emerald-200 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center md:text-left">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+          🤝 Zero Food Waste • Nagpur NGOs
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-black text-gray-900">Not Eating Today's Tiffin? Share It Instead of Wasting!</h3>
+        <p class="text-gray-600 text-sm max-w-2xl">
+          Plans changed at the last minute? With 1 click, transfer your prepared tiffin to a verified Nagpur orphanage, elderly home, or community shelter.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="{{ url_for('order.profile') }}" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition">
+          Transfer My Tiffin →
+        </a>
+        <a href="{{ url_for('order.donate') }}" class="px-5 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition">
+          View Partner NGOs
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive TiffinBot Chat CTA Banner -->
+<section class="py-14 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center md:text-left">
+        <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">AI Assistant</span>
+        <h3 class="text-2xl sm:text-3xl font-black">Not sure which meal plan suits your diet?</h3>
+        <p class="text-orange-100 text-sm max-w-xl">
+          Ask <strong>TiffinBot</strong>! Get personalized recommendations for Jain food, gym macros, calorie counts, or delivery queries in seconds.
+        </p>
+      </div>
+      <button onclick="Chatbot.toggle(true)" class="px-6 py-3.5 rounded-2xl bg-white text-orange-600 hover:bg-orange-50 font-black text-sm shadow-xl hover:scale-105 transition flex items-center gap-2 shrink-0">
+        <span class="text-xl">🍲</span>
+        <span>Talk to TiffinBot</span>
+      </button>
+    </div>
+  </div>
+</section>
+{% endblock %}
